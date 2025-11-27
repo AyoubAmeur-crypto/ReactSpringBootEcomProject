@@ -1,0 +1,32 @@
+.slider {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.slider > img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .slider {
+    margin: 0;
+    padding: 0;
+  }
+  
+  .slider > img {
+    max-height: 300px;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 480px) {
+  .slider > img {
+    max-height: 200px;
+  }
+}

@@ -1,0 +1,348 @@
+/* =========================================
+   1. Variables & Reset
+   ========================================= */
+:root {
+  /* Palette */
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #fafafa;
+  
+  /* Text Colors (Blue spectrum, but deep/dark) */
+  --text-main: #0f172a;    /* Dark Navy */
+  --text-muted: #64748b;   /* Slate Gray */
+  --text-accent: #1e40af;  /* Brighter Blue for links/active */
+
+  /* Accents */
+  --primary-yellow: #fbbf24;
+  --primary-yellow-hover: #f59e0b;
+  
+  /* Borders & Separation */
+  --border-color: #e2e8f0;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  
+  /* Shadows - Minimalist */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   2. Layout Structure
+   ========================================= */
+.profile-wrapper {
+  background-color: var(--bg-page);
+  min-height: 100vh;
+  padding: 3rem 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+}
+
+.profile-page-container {
+  max-width: 1280px; /* Slightly tighter for better readability */
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 340px; /* Sidebar is strictly 340px */
+  gap: 3rem;
+  align-items: start;
+}
+
+/* =========================================
+   3. Main Profile Section
+   ========================================= */
+.profile-main {
+  background: var(--bg-surface);
+  /* "Human" touch: No heavy shadow, just clean border */
+  border: 1px solid var(--border-color); 
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Header */
+.profile-header-section {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.profile-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  /* Removed Gradient. Using solid accent or image placeholder */
+  background: var(--bg-subtle);
+  border: 2px solid var(--primary-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.profile-header-info h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em; /* Modern tight tracking */
+  margin: 0 0 0.5rem 0;
+  color: var(--text-main);
+}
+
+.profile-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Status dot */
+.profile-status::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  background-color: #22c55e;
+  border-radius: 50%;
+}
+
+/* =========================================
+   4. Information Grids
+   ========================================= */
+.profile-grid {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.profile-info-card,
+.address-card {
+  /* Removed gray background. Keeping it white/clean */
+  background: transparent; 
+}
+
+.profile-info-card h2,
+.address-card h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--text-muted); /* Subdued header */
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-info-card h2 svg,
+.address-card h2 svg {
+  color: var(--primary-yellow);
+}
+
+/* Data Points */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.info-item {
+  border-left: 2px solid var(--border-color); /* Modern vertical line accent */
+  padding-left: 1rem;
+}
+
+.info-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: 1.05rem;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Address Section */
+.address-details {
+  background: var(--bg-subtle);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  margin-bottom: 1.5rem;
+}
+
+.address-details p {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+/* =========================================
+   5. Sidebar & Forms
+   ========================================= */
+.password-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  position: sticky;
+  top: 2rem;
+}
+
+.password-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.875rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  background: white;
+  border-color: var(--text-accent);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1); /* Subtle blue glow */
+}
+
+/* =========================================
+   6. Buttons (Modern & Minimalist)
+   ========================================= */
+.button-group {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* General Button Style */
+.btn-submit,
+.btn-cancel,
+.btn-change-password,
+.btn-update-address {
+  padding: 0.875rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: none; /* Removed uppercase for more human feel */
+  letter-spacing: 0.01em;
+}
+
+/* Primary Action - Yellow Background, Dark Text */
+.btn-submit,
+.btn-change-password {
+  background: var(--primary-yellow);
+  color: var(--text-main);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-submit:hover,
+.btn-change-password:hover {
+  background: var(--primary-yellow-hover);
+  transform: translateY(-1px);
+}
+
+/* Secondary Action - White Background, Blue Text, Border */
+.btn-update-address,
+.btn-add-address {
+  background: white;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-update-address:hover,
+.btn-add-address:hover {
+  border-color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+/* Destructive/Cancel - Minimalist Text Only or Light Border */
+.btn-cancel {
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid transparent;
+}
+
+.btn-cancel:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/* =========================================
+   7. Responsive
+   ========================================= */
+@media (max-width: 1024px) {
+  .profile-page-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .password-card {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-header-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .profile-grid {
+    padding: 1.5rem;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .info-item {
+    border-left: none;
+    border-top: 1px solid var(--border-color);
+    padding-left: 0;
+    padding-top: 1rem;
+  }
+}
